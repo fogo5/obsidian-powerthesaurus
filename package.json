@@ -1,29 +1,23 @@
 {
-  "name": "obsidian-sample-plugin",
-  "version": "0.12.0",
-  "description": "This is a sample plugin for Obsidian (https://obsidian.md)",
-  "main": "main.js",
-  "scripts": {
-    "dev": "rollup --config rollup.config.js -w",
-    "build": "rollup --config rollup.config.js --environment BUILD:production"
-  },
-  "keywords": [],
-  "author": "",
+  "name": "obsidian-powerthesaurus",
+  "version": "2.0.0",
+  "description": "Look up synonyms for selected English words in Obsidian",
+  "private": true,
+  "type": "module",
   "license": "MIT",
-  "devDependencies": {
-    "@rollup/plugin-commonjs": "^18.0.0",
-    "@rollup/plugin-node-resolve": "^11.2.1",
-    "@rollup/plugin-typescript": "^8.2.1",
-    "@types/node": "^14.14.37",
-    "obsidian": "^0.12.0",
-    "rollup": "^2.32.1",
-    "tslib": "^2.2.0",
-    "typescript": "^4.2.4"
+  "scripts": {
+    "dev": "node build.mjs --watch --install",
+    "build": "node build.mjs --prod",
+    "deploy": "node build.mjs --prod --install",
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "dotenv": "^9.0.2",
-    "match-casing": "^2.0.0",
-    "rollup-plugin-copy": "^3.4.0",
-    "rollup-plugin-css-only": "^3.1.0"
+    "match-casing": "^2.0.1"
+  },
+  "devDependencies": {
+    "@codemirror/view": "^6.38.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.10.0",
+    "typescript": "^5.8.0"
   }
 }

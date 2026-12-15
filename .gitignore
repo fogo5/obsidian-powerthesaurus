@@ -1,15 +1,5 @@
-# Intellij
-*.iml
-.idea
-
-# npm
-node_modules
-package-lock.json
-
-# build
-*.js.map
-
-# obsidian
+node_modules/
+dist/
+.vault
 data.json
-.env
 .DS_Store

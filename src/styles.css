@@ -1,0 +1,435 @@
+/* Power Thesaurus-style synonym panel. Colours follow the active theme. */
+
+.pt-panel {
+  position: fixed;
+  /* Above other selection popovers (e.g. Editing Toolbar, also on this layer). */
+  z-index: calc(var(--layer-popover) + 5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l, 8px);
+  box-shadow: var(--shadow-l, 0 15px 25px rgba(0, 0, 0, 0.3));
+  font-size: var(--font-ui-small, 14px);
+  line-height: 1.4;
+  user-select: none;
+}
+
+.pt-panel button {
+  box-shadow: none;
+}
+
+.pt-icon-btn {
+  flex: none;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: var(--icon-color);
+  cursor: pointer;
+}
+
+.pt-icon-btn.is-active {
+  color: var(--interactive-accent);
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.pt-header {
+  flex: none;
+  height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 4px 12px;
+}
+
+.pt-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  column-gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pt-title-replacing {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-title-term {
+  font-size: var(--font-ui-medium, 15px);
+  font-weight: var(--font-semibold, 600);
+  color: var(--text-normal);
+}
+
+.pt-title-sub,
+.pt-title-replacing {
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+}
+
+.pt-title-replacing {
+  font-style: italic;
+}
+
+/* Search ------------------------------------------------------------------ */
+
+.pt-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 8px;
+  padding: 0 4px 0 10px;
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-m, 6px);
+}
+
+.pt-search-icon {
+  display: flex;
+  color: var(--text-faint);
+}
+
+.pt-search-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pt-panel input.pt-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  font-size: var(--font-ui-small, 14px);
+}
+
+/* Filters ----------------------------------------------------------------- */
+
+.pt-filters {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 4px 8px 6px;
+  overflow: hidden;
+}
+
+.pt-segment {
+  flex: none;
+  display: flex;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  overflow: hidden;
+}
+
+.pt-panel button.pt-chip {
+  height: auto;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller, 12px);
+  cursor: pointer;
+}
+
+.pt-panel button.pt-chip + .pt-chip {
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.pt-panel button.pt-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pt-panel button.pt-chip:hover:not(:disabled) {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.pt-panel button.pt-chip.is-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Topic tags: one reserved row, scrolls sideways ------------------------- */
+
+.pt-tagbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 8px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  /* Fade out at the right edge to hint that it scrolls. */
+  mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+}
+
+.pt-tagbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-panel button.pt-tag-chip {
+  flex: none;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller, 12px);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.pt-panel button.pt-tag-chip:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.pt-panel button.pt-tag-chip.is-active {
+  border-color: var(--interactive-accent);
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Stale tags while new ones load: just a little quieter. */
+.pt-tagbar.is-loading button.pt-tag-chip {
+  opacity: 0.5;
+}
+
+.pt-chip-skeleton {
+  flex: none;
+  height: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  animation: pt-pulse 1.8s ease-in-out infinite;
+}
+
+.pt-chip-skeleton:nth-child(2n) {
+  animation-delay: 0.3s;
+}
+
+.pt-tagbar-empty {
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-faint);
+}
+
+@keyframes pt-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+}
+
+/* List -------------------------------------------------------------------- */
+
+.pt-list-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.pt-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  transition: opacity 0.15s;
+}
+
+/* While new results load, the old ones stay put, dimmed and inert. */
+.pt-panel.is-loading .pt-list {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* A thin, low-contrast sliding line along the top of the list. */
+.pt-progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.pt-panel.is-loading .pt-progress {
+  opacity: 1;
+}
+
+.pt-progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background: var(--interactive-accent);
+  opacity: 0.6;
+  animation: pt-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes pt-slide {
+  from { left: -30%; }
+  to { left: 100%; }
+}
+
+.pt-status {
+  padding: 16px 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pt-row {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pt-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  cursor: pointer;
+}
+
+.pt-row.is-selected > .pt-row-main {
+  background-color: var(--background-modifier-hover);
+}
+
+.pt-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-faint);
+}
+
+.pt-dot.is-synonym {
+  background-color: var(--color-green);
+}
+
+.pt-term {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-normal);
+}
+
+.pt-tags {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Fixed column, so tags appearing to its left don't move it. */
+.pt-pos {
+  flex: none;
+  width: 2.8em;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.pt-tag {
+  padding: 1px 3px;
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+}
+
+.pt-tag:hover {
+  background-color: var(--background-modifier-active-hover, var(--background-modifier-hover));
+  color: var(--text-accent);
+}
+
+.pt-tag.is-active {
+  color: var(--text-accent);
+  font-weight: var(--font-semibold, 600);
+}
+
+.pt-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Expanded row ------------------------------------------------------------ */
+
+.pt-row-details {
+  padding: 2px 12px 10px 28px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  user-select: text;
+}
+
+.pt-defs {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
+}
+
+.pt-defs li + li {
+  margin-top: 3px;
+}
+
+.pt-def-pos {
+  margin-right: 6px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.pt-defs-empty {
+  margin-bottom: 8px;
+  color: var(--text-faint);
+}
+
+.pt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pt-actions button {
+  height: auto;
+  padding: 3px 10px;
+  font-size: var(--font-ui-smaller, 12px);
+  cursor: pointer;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.pt-footer {
+  flex: none;
+  padding: 5px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-smaller, 11px);
+  text-align: right;
+}
+
+.pt-footer a {
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.pt-footer a:hover {
+  color: var(--text-accent);
+}
