@@ -1,10 +1,10 @@
 {
 	"id": "obsidian-powerthesaurus",
 	"name": "Power Thesaurus",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"minAppVersion": "1.4.0",
 	"description": "Look up synonyms for selected English words and swap them in place.",
-	"author": "mgmeyers",
-	"authorUrl": "https://github.com/mgmeyers/obsidian-powerthesaurus",
+	"author": "fogo5",
+	"authorUrl": "https://github.com/fogo5",
 	"isDesktopOnly": false
 }

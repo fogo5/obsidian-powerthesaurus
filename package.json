@@ -1,6 +1,6 @@
 {
   "name": "obsidian-powerthesaurus",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Look up synonyms for selected English words in Obsidian",
   "private": true,
   "type": "module",
